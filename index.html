@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Pages - MuLearn</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+            background: #0c1c3c;
+            color: white;
+        }
+
+        .slide {
+            display: none;
+            padding: 100px 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            background: white;
+            color: black;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="slide active">
+    <h1>GitHub Pages</h1>
+    <p>Hosting your first GitHub web page</p>
+</div>
+
+<div class="slide">
+    <h1>Step One</h1>
+    <p>Fork the GitHub template repository and give it any name.</p>
+</div>
+
+<div class="slide">
+    <h1>Step Two</h1>
+    <p>Go to Settings → Pages → Select "main" branch → Save.</p>
+</div>
+
+<div class="buttons">
+    <button onclick="prev()">⬅ Prev</button>
+    <button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+    let current = 0;
+    let slides = document.getElementsByClassName("slide");
+
+    function showSlide(index) {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        slides[index].classList.add("active");
+    }
+
+    function next() {
+        current = (current + 1) % slides.length;
+        showSlide(current);
+    }
+
+    function prev() {
+        current = (current - 1 + slides.length) % slides.length;
+        showSlide(current);
+    }
+</script>
+
+</body>
+</html>
